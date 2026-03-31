@@ -1,0 +1,140 @@
+:root {
+    --cat-color: #333;
+    --sign-color: #fff;
+    --chalk-color: #ffabab; /* Color de la tiza/nariz */
+}
+
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #d1d8e0;
+    font-family: 'Caveat', cursive;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    width: 400px;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* --- El Cartel (Fondo) --- */
+.sign {
+    position: absolute;
+    bottom: 140px; /* Un poco más arriba para la profundidad */
+    transform: scale(0);
+    width: 280px;
+    min-height: 100px;
+    background: var(--sign-color);
+    border: 4px solid #333;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.4s ease-out;
+    z-index: 1; /* Detrás del gato al escribir */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+#text-container {
+    font-size: 2rem;
+    color: #222;
+    word-break: break-word;
+    line-height: 1.1;
+}
+
+/* --- Contenedor de Movimiento Lateral y Profundidad --- */
+.cat-motive {
+    position: absolute;
+    left: 50%; /* Centro por defecto */
+    width: 150px;
+    height: 120px;
+    
+    /* Transición suave para left (lado a lado), bottom (arriba/abajo leve), transform (escala) y z-index */
+    transition: left 0.3s ease-out, 
+                bottom 0.4s ease-out, 
+                transform 0.4s ease-out, 
+                z-index 0.1s linear; 
+}
+
+/* --- El Gato (Asomar) --- */
+.cat {
+    position: absolute;
+    bottom: -150px; /* Escondido abajo */
+    width: 100%;
+    height: 100%;
+    background: var(--cat-color);
+    border-radius: 60px 60px 0 0;
+    transition: bottom 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Detalles Gato (Igual que antes) */
+.ears::before, .ears::after {
+    content: ''; position: absolute; top: -15px;
+    width: 40px; height: 40px; background: var(--cat-color);
+    border-radius: 8px; z-index: -1;
+}
+.ears::before { left: 15px; transform: rotate(-15deg); }
+.ears::after { right: 15px; transform: rotate(15deg); }
+
+.eyes {
+    position: absolute; top: 35px; width: 100%;
+    display: flex; justify-content: space-around;
+    padding: 0 40px; box-sizing: border-box;
+}
+.eye { width: 12px; height: 12px; background: white; border-radius: 50%; }
+
+.nose {
+    position: absolute; top: 50px; left: 50%;
+    transform: translateX(-50%); width: 10px; height: 6px;
+    background: var(--chalk-color); border-radius: 50%;
+}
+
+/* --- Tiza/Pincel --- */
+.chalk {
+    position: absolute;
+    top: -15px; /* Cerca del borde del cartel al escalar */
+    right: 20px;
+    width: 8px; height: 30px;
+    background: #eee; border: 1px solid #ccc;
+    border-radius: 4px; transform: rotate(10deg);
+    transition: opacity 0.3s;
+}
+
+/* --- Botón --- */
+.trigger-btn {
+    position: fixed; top: 20px; padding: 12px 24px;
+    background: #4a90e2; color: white; border: none;
+    border-radius: 30px; cursor: pointer; font-size: 1rem;
+    font-weight: bold; z-index: 10;
+}
+
+/* --- Estados de Activación --- */
+.container.active .cat { bottom: 0; }
+.container.active .sign { transform: scale(1); }
+
+/* --- Clases de Movimiento y Profundidad (JS) --- */
+
+/* Posición para escribir (ACERCADO y DELANTE) */
+.writing-pos {
+    left: 50%;
+    bottom: 0; /* En el "suelo" cercano */
+    transform: translateX(-50%) scale(1.1); /* SE ACERCA (más grande) */
+    z-index: 2; /* Delante del cartel */
+}
+
+/* Posición para apartarse (ALEJADO y DETRÁS) */
+.away-pos {
+    left: 85%; /* Se mueve a la derecha */
+    bottom: 10px; /* Sube un poco (aleja en el suelo) */
+    transform: translateX(-50%) scale(0.85); /* SE ALEJA (más pequeño) */
+    z-index: 0; /* Pasa detrás del cartel */
+}
